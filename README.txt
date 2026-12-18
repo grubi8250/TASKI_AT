@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.1
+SPAREPARTS 2.0 — Offline-PWA v0.4.2
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -151,3 +151,20 @@ KORREKTUR VERSION 0.4.1
   Wurzelzeichnung, geschlossenes Feld unter der Zeichnung, direkter Sprung
   in tiefe Untergruppen, Zurück, 3D-Fallback, Kopieren und Import.
   Die reale Darstellung auf iPhone/Android und Quanos-Daten ist noch zu testen.
+
+
+KORREKTUR VERSION 0.4.2
+- Maschinenstartseite ausschließlich Hauptbaugruppenliste (kein Gesamtmodell,
+  kein großes Übersichtsbild). Bilder auf den Katalogkarten bleiben erhalten.
+- Jede Baugruppe öffnet ausschließlich ihren eigenen importierten Datensatz.
+  Eine identische Wurzelzeichnung bzw. ein identisches Wurzelmodell wird nicht
+  als Baugruppenansicht verwendet. Wenn eine eigene Datei fehlt, wird dies
+  angezeigt, statt eine Maschinenübersicht als Ersatz zu verwenden.
+- Unterbaugruppen auswählen: geschlossenes Aufklappfeld direkt unter der
+  Zeichnung mit allen nachgeordneten Ebenen in Katalogreihenfolge.
+- Aktualisierung des Offline-Caches auf v0.4.2, damit alte App-Dateien nicht
+  mehr mit dem neuen Stand vermischt werden. Alle Dateien in dasselbe
+  Repository hochladen. Unter Verwaltung Version 0.4.2 kontrollieren.
+- Datenbank und persönliche Speicher-Schlüssel bleiben unverändert.
+  Maschinen-ZIPs müssen bei einem normalen Update nicht erneut importiert werden.
+- Originaldaten werden nicht mitgeliefert.
