@@ -36,3 +36,87 @@ input,select,textarea{font-size:16px}
 .subgroup-name{min-width:0;overflow-wrap:anywhere;flex:1}
 .subgroup-path{display:block;color:var(--muted)!important;font-size:12px;margin-top:3px}
 .subgroup-deep{border-left:3px solid var(--orange)}
+
+/* Compact UI, approximately 85% of v0.4.2. No page scaling or camera changes.
+   Maintain viewer geometry, safe areas and 16px form inputs on mobile. */
+body{font-size:13.6px}
+header{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px;padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}
+.brand{font-size:21.25px;letter-spacing:-.85px}
+.brand small{font-size:10.2px;margin-left:6px}
+.status{font-size:10.2px;padding:4px 8px}
+main{padding-top:17px;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(19.55px,4.25vw,27.2px);letter-spacing:-.6px;margin:5px 0 14px}
+h2{font-size:14.45px;margin-bottom:8px}
+.muted,.sub,.crumb,.card .muted,.view-status,.part-linked,.subgroup-count{font-size:11.05px}
+.crumb{gap:5px;margin-bottom:10px}
+.crumb button{padding:3px 0}
+.panel{padding:13px;border-radius:14px;margin-bottom:10px}
+.grid{gap:10px}
+.card{padding:14px;min-height:77px;gap:4px;border-radius:13px}
+.card strong{font-size:14.45px}
+.group{gap:7px;padding:11px;margin-bottom:6px}
+button{border-radius:8.5px;padding:8.5px 11px;min-height:38px}
+.buttons,.toolbar{gap:6px}
+.toolbar{margin-top:8px}
+.panelhead{gap:7px;margin-bottom:8px}
+.empty{padding:20px}
+.part{gap:7px;padding:9px 5px}
+.part.selected{padding-left:8px}
+.part .num{font-size:12.75px}
+.part .name{font-size:11.9px;margin-top:2.5px}
+.part button{min-width:38px;padding:6px}
+.search{padding:10px;border-radius:9px;margin-bottom:5px}
+.detail-name{font-size:13.6px;margin:3px 0 7px}
+.detail-num{font-size:19.55px}
+.detail-quantity{font-size:12.75px;color:var(--muted);font-weight:550;margin:0 0 9px;overflow-wrap:anywhere}
+.consent{gap:7px;margin:10px 0}
+.consent input{width:18px;height:18px}
+.savedrow{gap:8px;padding:10px 0}
+.qty{gap:6px}
+.qty button{min-width:34px;padding:4px}
+nav{padding:6px 7px calc(6px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(68px + env(safe-area-inset-bottom));padding:10px 15px}
+#installed{margin-top:8px}
+#editStatus{margin:7px 0}
+#installed .savedrow{gap:10px}
+.card-photo{margin-bottom:7px}
+.assembly-nav{margin-bottom:8px;gap:7px}
+.assembly-nav button{min-height:35px;padding:6px 8px}
+.savedrow .saved-article{font-size:14.45px}
+.saved-actions{gap:7px}
+.saved-copy{min-height:38px}
+.subgroup-picker{padding:0}
+.subgroup-summary{gap:7px;padding:13px;min-height:40px}
+.subgroup-chevron{font-size:18px}
+.subgroup-list{padding:0 10px 10px}
+.subgroup-option{gap:8px}
+.subgroup-path{font-size:10.2px;margin-top:2.5px}
+/* Keep the exact existing drawing width and height: same main horizontal
+   padding, workspace columns and horizontal padding in the viewer panel. */
+.workspace>div:first-child>.panel:first-child{padding-left:15px;padding-right:15px}
+@media(max-width:730px){
+ .card{min-height:65px}
+ .panel{padding:10px}
+ .subgroup-picker{padding:0}
+ main{padding-top:14px;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .workspace>div:first-child>.panel:first-child{padding-left:12px;padding-right:12px}
+}
+/* Maintain existing 16px inputs to prevent automatic iOS keyboard zoom. */
+input,select,textarea{font-size:16px}
+
+/* Machine-wide catalogue search, same compact UI as the rest of the app. */
+.global-search-bar{display:flex;align-items:stretch;gap:6px}
+.global-search-bar .search{flex:1;min-width:0;margin:0}
+.global-search-clear{flex:none;min-width:38px;line-height:1;font-size:18px}
+.global-search-status{margin:8px 0 2px}
+.global-search-results{display:grid;gap:6px;margin-top:8px}
+.global-search-results:empty{display:none}
+.global-hit{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;padding:10px;overflow-wrap:anywhere}
+.global-hit-text{min-width:0;flex:1}
+.global-hit-number{font-size:14px;color:var(--orange);font-weight:800}
+.global-hit-name{font-weight:650;margin-top:2px}
+.global-hit-machine{font-size:11.5px;color:var(--white);font-weight:600;margin-top:6px}
+.global-hit-group{font-weight:400;margin-top:2px}
+.global-hit-arrow{color:var(--orange);font-size:18px}
+.global-search>button{margin-top:8px;width:100%}
+.global-search-bar input::-webkit-search-cancel-button{-webkit-appearance:none}

@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.2
+SPAREPARTS 2.0 — Offline-PWA v0.4.4
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -168,3 +168,34 @@ KORREKTUR VERSION 0.4.2
 - Datenbank und persönliche Speicher-Schlüssel bleiben unverändert.
   Maschinen-ZIPs müssen bei einem normalen Update nicht erneut importiert werden.
 - Originaldaten werden nicht mitgeliefert.
+
+
+NEU IN VERSION 0.4.3
+- Ausgewähltes Ersatzteil zeigt die verbaute Menge laut importierter
+  Ersatzteilliste, unabhängig von der Merkliste. PC wird als Stück, M als m
+  dargestellt. Dezimalmengen bleiben erhalten; fehlende Werte werden als
+  nicht angegeben ausgewiesen.
+- Bedienoberfläche ca. 85 % der bisherigen Größe: Schrift, Abstände,
+  Schaltflächen und Listen kompakter. Eingabefelder bleiben bei 16 px,
+  um automatischen iOS-Eingabezoom zu vermeiden. Schaltflächen bleiben
+  gut antippbar; die 2D-/3D-Fläche, Kamera und Zoomfunktion bleiben gleich.
+- Update wie bisher: alle App-Dateien in derselben Repository-Wurzel
+  ersetzen. Unter Verwaltung Version 0.4.3 kontrollieren. Datenbank,
+  Maschinenpakete, Merkliste und Nummernänderungen bleiben kompatibel.
+
+
+NEU IN VERSION 0.4.4
+- Globale Ersatzteilsuche auf der Katalogstartseite. Alle lokal importierten
+  Katalogversionen und Baugruppen werden nach Artikelnummer, alter und
+  aktualisierter Nummer sowie Bezeichnung durchsucht. Auch Teilbegriffe.
+- Jede Fundstelle zeigt die Maschine und Baugruppe; gleiche Artikel in
+  unterschiedlichen Gruppen bzw. Versionen bleiben separat sichtbar.
+- Antippen öffnet direkt die Fundstelle, wählt das Ersatzteil aus und hebt
+  vorhandene Originalverknüpfungen in der Zeichnung hervor. Ohne solche
+  Verknüpfungen bleibt die Position in der Ersatzteilliste markiert.
+- Suchergebnisse können über den Zurück-Button wieder aufgerufen werden.
+- Treffer werden in Blöcken zu 60 angezeigt, weitere sind per Button abrufbar.
+- Die Suche benötigt weder Internet noch einen neuen Maschinenimport.
+  Die normale Maschinenübersicht bleibt weiterhin eine Baugruppenliste.
+- Update: alle App-Dateien in derselben GitHub-Repository-Wurzel ersetzen.
+  Verwaltung muss Version 0.4.4 anzeigen.

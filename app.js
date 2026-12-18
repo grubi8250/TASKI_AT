@@ -13,7 +13,12 @@ function ownGroup(m,path){
  const models=(g.modelle||[]).filter(f=>!root?.modelle?.includes(f));
  return {...g,zeichnungen:drawings,modelle:models,overviewExcluded:drawings.length!==(g.zeichnungen||[]).length||models.length!==(g.modelle||[]).length};
 }
-function curr(){const m=machines.find(x=>x.id===route.machine);return {m,g:ownGroup(m,route.path)};}
+function curr(){const m=machines.find(x=>x.id===route.machine);
+ // Root BOM entries can be opened explicitly from search; the normal machine
+ // entry remains a list-only overview.
+ const g=route.searchRoot&&m&&route.path===rootPath(m)?m.report.gruppen.find(x=>x.path===route.path):ownGroup(m,route.path);
+ return {m,g};
+}
 // Nested groups are navigation, not spare-part rows. Preserve the catalogue's
 // original order and let a user jump directly to any descendant.
 function descendants(m,path){
@@ -47,22 +52,89 @@ function pictureBlob(a,p){if(a.length<33||![137,80,78,71,13,10,26,10].every((v,i
 async function loadMachines(){const entries=db?await tx('readonly',s=>s.getAll()):[];machines=entries.map(x=>({id:x.id,...CatalogTaxonomy.fromStored(x),report:x.report,pictures:x.pictures||{}}));if(!readLocal('sp2-no-demo',false))machines.unshift({id:DEMO,category:2,folders:[],report:test.report});}
 function clearViewer(){for(const url of thumbURLs)URL.revokeObjectURL(url);thumbURLs=[];renderID++;viewer?.dispose();viewer=null;if(svgState?.url)URL.revokeObjectURL(svgState.url);svgState=null;activeZip=null;}
 function tab(t){currentTab=t;for(const x of ['catalog','saved','settings'])$(x).hidden=x!==t;document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(t!=='catalog')clearViewer();if(t==='catalog')renderCatalog();else if(t==='saved')renderSaved();else renderSettings();window.scrollTo(0,0);}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-function navigate(next){clearViewer();route={folders:[],...next};const m=machines.find(x=>x.id===route.machine);if(m&&route.path===rootPath(m))route.path=null;selection=null;viewMode=null;renderCatalog();window.scrollTo(0,0);}
+let globalQuery='',fromGlobalSearch=false;
+function navigate(next,partId=null,fromSearch=false){clearViewer();route={folders:[],...next};const m=machines.find(x=>x.id===route.machine);
+ fromGlobalSearch=fromSearch;
+ route.searchRoot=!!(fromSearch&&partId&&m&&route.path===rootPath(m));
+ if(m&&route.path===rootPath(m)&&!route.searchRoot)route.path=null;
+ const {g}=curr();selection=g?.positionen.some(p=>p.id===partId)?partId:null;
+ viewMode=null;renderCatalog();window.scrollTo(0,0);
+}
 function crumbs(){const c=$('crumb');c.replaceChildren();if(route.cat!==null){c.append(button('Katalog',()=>navigate({cat:null,machine:null,path:null})),el('span','','›'),button(cats[route.cat],()=>navigate({cat:route.cat,folders:[],machine:null,path:null})));for(let i=0;i<(route.folders||[]).length;i++){const f=route.folders[i];c.append(el('span','','›'),button(f,()=>navigate({cat:route.cat,folders:route.folders.slice(0,i+1),machine:null,path:null})));}}if(route.machine){const m=machines.find(x=>x.id===route.machine);c.append(el('span','','›'),button(m?.report.maschine||'Maschine',()=>navigate({...route,path:null})));if(route.path){const path=route.path.split(',').filter(Boolean);for(let i=2;i<=path.length;i++){const id=','+path.slice(0,i).join(','),n=m.report.baum.find(x=>x.path===id);if(!n)continue;c.append(el('span','','›'),button(n.name,()=>navigate({...route,path:id})));}}}}
 function overviewPhoto(type,category,folders=[],m=null,path=null){const candidates=m?[m]:machines.filter(x=>x.category===category);for(const candidate of candidates)for(const p of candidate.report.uebersichtsbilder||[]){if(p.typ!==type||type==='baugruppe'&&p.path!==path)continue;if(['kategorie','ordner'].includes(type)){const q=CatalogTaxonomy.validate(p);if(!q||q.category!==category||q.folders.length!==folders.length||!CatalogTaxonomy.starts(q.folders,folders))continue;}const blob=candidate.pictures?.[p.datei];if(blob)return blob;}return null;}
 function photo(blob,cls){if(!blob)return null;const img=el('img',cls);const u=URL.createObjectURL(blob);thumbURLs.push(u);img.src=u;img.alt='';img.decoding='async';img.onerror=()=>{img.hidden=true;URL.revokeObjectURL(u);};return img;}
 function card(title,subtitle,fn,blob){const b=button('',fn,'card');const img=photo(blob,'card-photo');if(img)b.append(img);b.append(el('strong','',title),el('span','muted',subtitle));return b;}
-function renderCatalog(){clearViewer();crumbs();const body=$('catalogContent');body.replaceChildren();if(route.cat===null){body.append(el('h1','','Maschinenkatalog'));const grid=el('div','grid');cats.forEach((c,i)=>grid.append(card(c,`${machines.filter(m=>m.category===i&&m.id!==DEMO).length} Maschinen`,()=>navigate({cat:i,machine:null,path:null}),overviewPhoto('kategorie',i))));body.append(grid,el('p','muted','Privater Prototyp · keine Original-App von TASKI.'),button('Maschine hinzufügen',()=>tab('settings'),'primary'));return;}if(!route.machine){const folders=route.folders||[];body.append(el('h1','',folders.at(-1)||cats[route.cat]));const entries=CatalogTaxonomy.children(machines,route.cat,folders);if(!entries.length)body.append(el('div','panel empty','Noch keine Maschinen importiert.'));const grid=el('div','grid');for(const e of entries){if(e.type==='folder')grid.append(card(e.name,`${e.count} Katalogversionen`,()=>navigate({cat:route.cat,folders:[...folders,e.name],machine:null,path:null}),overviewPhoto('ordner',route.cat,[...folders,e.name])));else grid.append(card(e.name,`${e.m.report.gruppen.length} Baugruppen${e.m.id===DEMO?' · fiktive Beispieldaten':''}`,()=>navigate({cat:route.cat,folders,machine:e.m.id,path:null}),overviewPhoto('maschine',route.cat,folders,e.m)));}body.append(grid,button('+ Maschine hinzufügen',()=>tab('settings'),'primary'));return;}const {m,g}=curr();if(!m){navigate({cat:route.cat,folders:route.folders,machine:null,path:null});return;}
+// Search only the locally installed catalogue data. Keep each occurrence
+// separate so the same article in different machine versions is discoverable.
+function searchNormalize(v){return String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').trim().replace(/\s+/g,' ');}
+function searchCatalog(query){
+ const q=searchNormalize(query);if(q.length<2)return [];
+ const words=q.split(' '),buckets=[[],[],[]];
+ for(const m of machines){
+  // The fictional demo is never confused with real machine results.
+  for(const g of m.report.gruppen){
+   for(const p of g.positionen){
+    const number=actual(m.id,g.path,p),a=searchNormalize(number),o=searchNormalize(original(p)),n=searchNormalize(p.name);
+    const haystack=a+' '+o+' '+n;
+    if(!words.every(w=>haystack.includes(w)))continue;
+    const rank=a===q||o===q?0:a.startsWith(q)||o.startsWith(q)?1:2;
+    buckets[rank].push({m,g,p,number});
+   }
+  }
+ }
+ return buckets.flat();
+}
+function groupTrail(m,path){return m.report.baum.filter(n=>n.path!==rootPath(m)&&(n.path===path||path.startsWith(n.path+','))).map(n=>n.name).join(' › ');}
+function openSearchResult({m,g,p}){
+ navigate({cat:m.category,folders:m.folders||[],machine:m.id,path:g.path},p.id,true);
+}
+function globalSearchPanel(home){
+ const panel=el('div','panel global-search'),h=el('h2','','Ersatzteilsuche'),bar=el('div','global-search-bar');
+ const input=el('input','search'),clear=button('×',()=>{input.value='';update();input.focus();},'global-search-clear');
+ input.id='globalSearch';input.type='search';input.placeholder='Artikelnummer oder Bezeichnung';input.value=globalQuery;
+ input.setAttribute('aria-label','Ersatzteile in allen Maschinen suchen');input.autocomplete='off';input.spellcheck=false;input.enterKeyHint='search';
+ clear.setAttribute('aria-label','Suche leeren');
+ const status=el('div','muted global-search-status'),results=el('div','global-search-results'),more=button('Weitere Treffer anzeigen',()=>appendPage());
+ status.setAttribute('role','status');more.hidden=true;
+ let matches=[],shown=0,timer;
+ function appendPage(){
+  for(const item of matches.slice(shown,shown+60)){
+   const {m,g,p,number}=item,b=button('',()=>openSearchResult(item),'global-hit'),txt=el('div','global-hit-text');
+   txt.append(el('div','global-hit-number',number),el('div','global-hit-name',p.name),
+    el('div','global-hit-machine',m.report.maschine),el('div','muted global-hit-group',groupTrail(m,g.path)||g.name||'Maschinenebene'));
+   if(number!==original(p))txt.append(el('div','muted','Original: '+original(p)));
+   b.append(txt,el('span','global-hit-arrow','›'));results.append(b);
+  }
+  shown=Math.min(shown+60,matches.length);more.hidden=shown>=matches.length;
+ }
+ function execute(){
+  results.replaceChildren();shown=0;matches=searchCatalog(globalQuery);
+  status.textContent=matches.length===1?'1 Fundstelle':matches.length+' Fundstellen';
+  if(!matches.length)results.append(el('div','empty','Keine passenden Ersatzteile gefunden.'));
+  appendPage();
+ }
+ function update(immediate=false){
+  clearTimeout(timer);globalQuery=input.value;const q=searchNormalize(globalQuery);
+  clear.hidden=!globalQuery;home.hidden=!!q;results.replaceChildren();more.hidden=true;
+  if(!q){status.textContent='Alle importierten Maschinen und Versionen';return;}
+  if(q.length<2){status.textContent='Bitte mindestens zwei Zeichen eingeben.';return;}
+  status.textContent='Suche …';
+  if(immediate)execute();else timer=setTimeout(execute,140);
+ }
+ input.oninput=()=>update();input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();update(true);input.blur();}};
+ bar.append(input,clear);panel.append(h,bar,status,results,more);update(true);return panel;
+}
+function renderCatalog(){clearViewer();crumbs();const body=$('catalogContent');body.replaceChildren();if(route.cat===null){body.append(el('h1','','Maschinenkatalog'));const grid=el('div','grid');cats.forEach((c,i)=>grid.append(card(c,`${machines.filter(m=>m.category===i&&m.id!==DEMO).length} Maschinen`,()=>navigate({cat:i,machine:null,path:null}),overviewPhoto('kategorie',i))));const home=el('div');home.append(grid,el('p','muted','Privater Prototyp · keine Original-App von TASKI.'),button('Maschine hinzufügen',()=>tab('settings'),'primary'));body.append(globalSearchPanel(home),home);return;}if(!route.machine){const folders=route.folders||[];body.append(el('h1','',folders.at(-1)||cats[route.cat]));const entries=CatalogTaxonomy.children(machines,route.cat,folders);if(!entries.length)body.append(el('div','panel empty','Noch keine Maschinen importiert.'));const grid=el('div','grid');for(const e of entries){if(e.type==='folder')grid.append(card(e.name,`${e.count} Katalogversionen`,()=>navigate({cat:route.cat,folders:[...folders,e.name],machine:null,path:null}),overviewPhoto('ordner',route.cat,[...folders,e.name])));else grid.append(card(e.name,`${e.m.report.gruppen.length} Baugruppen${e.m.id===DEMO?' · fiktive Beispieldaten':''}`,()=>navigate({cat:route.cat,folders,machine:e.m.id,path:null}),overviewPhoto('maschine',route.cat,folders,e.m)));}body.append(grid,button('+ Maschine hinzufügen',()=>tab('settings'),'primary'));return;}const {m,g}=curr();if(!m){navigate({cat:route.cat,folders:route.folders,machine:null,path:null});return;}
  const root=rootPath(m),path=route.path||root;
- if(route.path){const nav=el('div','assembly-nav');nav.append(button('‹ Zurück',()=>navigate({...route,path:previousGroup(m,path)})));body.append(nav);}
+ if(route.path){const nav=el('div','assembly-nav');if(fromGlobalSearch)nav.append(button('‹ Suchergebnisse',()=>navigate({cat:null,machine:null,path:null})));else nav.append(button('‹ Zurück',()=>navigate({...route,path:previousGroup(m,path)})));body.append(nav);}
  body.append(el('h1','',g?.name||m.report.baum.find(n=>n.path===path)?.name||m.report.maschine));
  // Machine start: only the main assembly list, in the imported order.
- if(!route.path||path===root){const children=m.report.baum.filter(n=>n.parent===root);
+ if(!route.path||path===root&&!route.searchRoot){const children=m.report.baum.filter(n=>n.parent===root);
   if(children.length){const panel=el('div','panel');panel.append(el('h2','','Baugruppen'));children.forEach(n=>panel.append(groupButton(m,n)));body.append(panel);}
   else body.append(el('div','panel empty','Keine Baugruppen vorhanden.'));
   return;
  }
- const picker=subgroupPicker(m,path);
+ const picker=route.searchRoot?null:subgroupPicker(m,path);
  // Show the actual assembly drawing first, not an overview photo or parent graphic.
  if(g)renderAssembly(body,m,g,picker);
  else {body.append(el('div','panel empty','Für diese Baugruppe wurden keine eigenen Daten importiert.'));if(picker)body.append(picker);}
@@ -145,7 +217,14 @@ async function open3D(m,g,v,seq){v.onpointerdown=v.onpointermove=v.onpointerup=v
 function renderParts(){const {m,g}=curr(),list=$('parts');if(!g||!list)return;const q=($('partSearch')?.value||'').toLowerCase();list.replaceChildren();for(const p of g.positionen){const num=actual(m.id,g.path,p);if(q&&!(num+' '+original(p)+' '+p.name).toLowerCase().includes(q))continue;const row=el('div','part'+(p.id===selection?' selected':''));row.dataset.row=p.id;const a=el('div');a.append(el('div','num',num),el('div','name',p.name),el('div','muted',`${p.quantity||''} ${p.unit||''}${num!==original(p)?' · Original: '+original(p):''}`));row.onclick=()=>select(p.id,false);row.tabIndex=0;row.setAttribute('role','button');row.onkeydown=e=>{if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(p.id,false);}};const b=button(saved[key(m.id,g.path,p.id)]?'✓':'+',e=>{e.stopPropagation();add(m,g,p);});b.setAttribute('aria-label','Zur Merkliste hinzufügen');row.append(a,b);list.append(row);}if(!list.children.length)list.append(el('div','empty','Keine Ersatzteile gefunden.'));}
 function select(id,fromView){const {m,g}=curr();if(!g?.positionen.some(p=>p.id===id))return;selection=id;if(fromView&&$('partSearch'))$('partSearch').value='';renderParts();renderDetail();highlight();if(fromView){const row=[...$('parts').children].find(x=>x.dataset.row===id);if(row&&window.innerWidth>730)row.scrollIntoView({block:'nearest'});}if(window.innerWidth<=730&&fromView)$('detail')?.scrollIntoView({block:'nearest',behavior:'smooth'});}
 function highlight(){svgState?.svg.querySelectorAll('[data-row]').forEach(x=>x.classList.toggle('selected',x.dataset.row===selection));viewer?.select(selection);}
-function renderDetail(){const {m,g}=curr(),d=$('detail');if(!d)return;d.replaceChildren();const p=g?.positionen.find(p=>p.id===selection);if(!p){d.append(el('div','muted','Ausgewähltes Ersatzteil'),el('div','detail-name','Bauteil antippen'));return;}const num=actual(m.id,g.path,p);d.append(el('div','muted','Ausgewähltes Ersatzteil'),el('div','detail-num',num),el('div','detail-name',p.name));if(num!==original(p))d.append(el('div','muted','Original: '+original(p)));const a=el('div','buttons');a.append(button('+ Merkliste',()=>add(m,g,p),'primary'),button('Kopieren',()=>copy(num)));if(Date.now()<editUntil)a.append(button('Artikelnummer ändern',()=>editPart(m,g,p)));d.append(a);}
+// Quantity is taken from the imported BOM row, not from the saved list.
+function installedQuantity(p){
+ const amount=String(p.quantity??'').trim(),unit=String(p.unit??'').trim();
+ if(!amount)return 'nicht angegeben';
+ const displayUnit=({PC:'Stück',M:'m'})[unit.toUpperCase()]||unit;
+ return [amount,displayUnit].filter(Boolean).join(' ');
+}
+function renderDetail(){const {m,g}=curr(),d=$('detail');if(!d)return;d.replaceChildren();const p=g?.positionen.find(p=>p.id===selection);if(!p){d.append(el('div','muted','Ausgewähltes Ersatzteil'),el('div','detail-name','Bauteil antippen'));return;}const num=actual(m.id,g.path,p);d.append(el('div','muted','Ausgewähltes Ersatzteil'),el('div','detail-num',num),el('div','detail-name',p.name),el('div','detail-quantity','Verbaute Menge (laut Katalog): '+installedQuantity(p)));if(num!==original(p))d.append(el('div','muted','Original: '+original(p)));const a=el('div','buttons');a.append(button('+ Merkliste',()=>add(m,g,p),'primary'),button('Kopieren',()=>copy(num)));if(Date.now()<editUntil)a.append(button('Artikelnummer ändern',()=>editPart(m,g,p)));d.append(a);}
 function editPart(m,g,p){if(Date.now()>=editUntil)return toast('Bearbeitungsmodus ist gesperrt.');const old=actual(m.id,g.path,p),n=prompt('Neue Artikelnummer (Original: '+original(p)+')',old);if(n===null)return;const number=n.trim();if(!/^[\w .+\/-]{1,60}$/.test(number))return toast('Artikelnummer ungültig');if(!confirm(old+' → '+number+' speichern?'))return;const k=key(m.id,g.path,p.id);if(number===original(p))delete edits[k];else edits[k]={number,original:original(p),changed:new Date().toISOString()};if(saved[k])saved[k].article=number;persist();renderParts();renderDetail();toast('Artikelnummer gespeichert.');}
 function add(m,g,p){const k=key(m.id,g.path,p.id),o=saved[k];saved[k]={machine:m.report.maschine,group:g.name,article:actual(m.id,g.path,p),name:p.name,quantity:Math.min(999,(o?.quantity||0)+1),original:original(p)};persist();renderParts();renderDetail();toast('Zur Merkliste hinzugefügt');}
 function renderSaved(){const b=$('savedContent');b.replaceChildren();const entries=Object.entries(saved);if(!entries.length){b.append(el('div','panel empty','Noch keine Ersatzteile gespeichert.'));return;}const panel=el('div','panel');for(const [k,p]of entries){const row=el('div','savedrow'),text=el('div','saved-text');text.append(el('strong','saved-article',p.article),el('div','',p.name),el('div','muted',p.machine+' / '+p.group));const qty=el('div','qty');qty.append(button('−',()=>{if(--p.quantity<=0)delete saved[k];persist();renderSaved();}),el('strong','',String(p.quantity)),button('+',()=>{p.quantity=Math.min(999,p.quantity+1);persist();renderSaved();}),button('×',()=>{delete saved[k];persist();renderSaved();},'danger'));const actions=el('div','saved-actions'),cp=button('Nr. kopieren',()=>copy(String(p.article)),'saved-copy');cp.setAttribute('aria-label','Artikelnummer '+p.article+' kopieren');actions.append(cp,qty);row.append(text,actions);panel.append(row);}const a=el('div','buttons');a.append(button('PDF erstellen',exportPDF,'primary'),button('Liste kopieren',()=>copy(entries.map(([,p])=>`${p.article} | ${p.name} | ${p.quantity} PC`).join('\n'))),button('Liste leeren',()=>{if(confirm('Merkliste wirklich leeren?')){saved={};persist();renderSaved();}},'danger'));b.append(panel,a);}
