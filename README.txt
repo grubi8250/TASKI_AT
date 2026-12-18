@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.3
+SPAREPARTS 2.0 — Offline-PWA v0.4
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -75,3 +75,53 @@ NEU IN VERSION 0.3
   Live-Katalog und echte iOS-/Android-Geräte wurden nicht getestet.
 - Update: alle Dateien dieses ZIPs in die gleiche GitHub-Repository-Wurzel
   hochladen/ersetzen. Keine Maschinenpakete dort hochladen.
+
+
+NEU IN VERSION 0.4
+- Das ursprüngliche orange TASKI-App-Symbol aus der ersten SpareParts-App
+  wurde wiederverwendet. Für Android gibt es zusätzlich ein maskierbares Symbol.
+  Hinweis: Die App bleibt ein privater, nicht offizieller Prototyp. Ein bereits
+  installiertes Home-Bildschirm-Symbol kann je nach Betriebssystem zunächst
+  unverändert bleiben.
+- Die Oberfläche verwendet eine responsive Darstellung ohne eigenen Seitenzoom.
+  Pinch, Verschieben und Zoomtasten für die 2D-Zeichnung bzw. das 3D-Modell
+  bleiben verfügbar. Betriebssystem-/Browser-Barrierefreiheitszoom kann weiterhin
+  zulässig sein. Unterschiedliche Displaygrößen und Querformat werden unterstützt.
+- Zeichnungen werden in den verfügbaren Bildbereich eingepasst. Bei SVG werden
+  übermäßige freie Seitenränder, soweit zuverlässig bestimmbar, automatisch
+  verkleinert. Originalkoordinaten und Verknüpfungen bleiben unverändert.
+- Unterbaugruppen: Auswahl des verknüpften Artikels in 2D, 3D oder Liste zeigt
+  zunächst den kompletten Artikel (Zur Merkliste/Kopieren), anschließend die
+  zugehörigen Unterbaugruppen bzw. deren Einzelteile. Ein Zurück-Button führt
+  zur übergeordneten Ebene. Nicht eindeutig zugeordnete Unterbaugruppen bleiben
+  als „Weitere Baugruppen“ erreichbar. Die Zuordnung benutzt zuerst den
+  vorhandenen Katalog-Knoten, andernfalls die einmalig vorkommende, exakt
+  passende Originalartikelnummer im Namen der Unterbaugruppe (keine Schätzung).
+- Ist ein 3D-Modell vorhanden, wird 3D standardmäßig geöffnet. Bei Ladefehler
+  wird, wenn verfügbar, automatisch 2D angezeigt. Manueller Wechsel bleibt.
+- Die Merkliste hat für jede Position „Nr. kopieren“. Es wird nur die aktuell
+  gültige Artikelnummer in die Zwischenablage kopiert (auch nach Änderung).
+  Die bisherigen Funktionen PDF, gesamte Liste kopieren und Mengen bleiben.
+- Die fiktive Testmaschine enthält eine zusätzliche Unterbaugruppe zum Testen.
+
+UPDATE
+Alle Dateien aus dem Ordner SpareParts_2.0 in dieselbe GitHub-Repository-Wurzel
+hochladen/ersetzen. Keine Original-Katalogpakete in GitHub hochladen.
+Chrome-Exporter 0.6 kann unverändert weiterverwendet werden.
+App online vollständig öffnen, danach schließen und erneut öffnen. In der
+Verwaltung steht Version 0.4. Wenn das alte Symbol angezeigt wird, kann die
+App-Plattform ihr Icon zwischenspeichern. Vor einem eventuellen Neuinstallieren
+die Original-Maschinen-ZIPs aufheben und unter Verwaltung die Änderungen/
+Merkliste sichern. App-/Browser-Daten nicht löschen; der lokale Datenbestand
+kann bei einer Neuinstallation verloren gehen.
+Die bestehende IndexedDB und die localStorage-Schlüssel bleiben identisch;
+ein Update am selben Ursprung sollte importierte Maschinen und persönliche
+Daten erhalten.
+
+TEST
+Die Navigations-, 3D-Standard/Fallback-, Kopier-, Bild-/ZIP-Importlogik und
+SVG-Einpassungsberechnung wurden mit synthetischen Testdaten in einem
+simulierten Browser getestet. Keine aktuelle WebGL-/Safari-/Android-
+Geräteprüfung oder Prüfung mit einem echten Quanos-Maschinenpaket in dieser
+Version. Bei unbekannten SVG-Strukturen kann weiterhin manuelles Zoomen
+erforderlich sein. Original-Maschinenpakete sind nicht enthalten.
