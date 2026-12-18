@@ -24,3 +24,15 @@ input,select,textarea{font-size:16px}
 @media(max-width:730px) and (orientation:landscape){.view{height:clamp(210px,65vh,430px)}}
 
 .nested-group{margin-left:12px;width:calc(100% - 12px);border-left:3px solid var(--orange)}
+.subgroup-picker{padding:0;overflow:hidden}
+.subgroup-summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:15px;list-style:none;font-weight:750}
+.subgroup-summary::-webkit-details-marker{display:none}
+.subgroup-summary>span:first-child{flex:1}
+.subgroup-count{font-size:13px;font-weight:650;color:var(--muted)}
+.subgroup-chevron{color:var(--orange);font-size:21px;line-height:1;transition:transform .15s}
+.subgroup-picker[open] .subgroup-chevron{transform:rotate(180deg)}
+.subgroup-list{padding:0 12px 12px}
+.subgroup-option{gap:10px}
+.subgroup-name{min-width:0;overflow-wrap:anywhere;flex:1}
+.subgroup-path{display:block;color:var(--muted)!important;font-size:12px;margin-top:3px}
+.subgroup-deep{border-left:3px solid var(--orange)}

@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4
+SPAREPARTS 2.0 — Offline-PWA v0.4.1
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -125,3 +125,29 @@ simulierten Browser getestet. Keine aktuelle WebGL-/Safari-/Android-
 Geräteprüfung oder Prüfung mit einem echten Quanos-Maschinenpaket in dieser
 Version. Bei unbekannten SVG-Strukturen kann weiterhin manuelles Zoomen
 erforderlich sein. Original-Maschinenpakete sind nicht enthalten.
+
+
+KORREKTUR VERSION 0.4.1
+- Die Maschinenstartseite ist wieder wie v0.3: Maschinenbild (wenn vorhanden)
+  und Liste der Hauptbaugruppen. Auf dieser Seite wird keine 2D-/3D-Zeichnung
+  automatisch geöffnet.
+- Erst nach Auswahl einer Hauptbaugruppe wird die Zeichnung/3D-Ansicht
+  angezeigt. 3D bleibt bevorzugt, sofern vorhanden.
+- Alle Unterbaugruppen innerhalb einer Baugruppe sind im standardmäßig
+  geschlossenen Feld „Unterbaugruppen“ direkt unter der Zeichnung erreichbar.
+  Auch tiefer verschachtelte Gruppen können direkt ausgewählt werden.
+  Die Reihenfolge und die Original-Katalogstruktur bleiben erhalten.
+  Die Artikeldetails und Ersatzteilliste bleiben unabhängig davon.
+- Die Einpassung versucht zusätzlich, leere Ränder zu erkennen. Über
+  „Gesamtansicht“ ist jederzeit die unveränderte Gesamtzeichnung erreichbar.
+- Das App-Symbol entspricht pixelgenau dem orangefarbenen TASKI-Logo der
+  ersten Version. Für iOS ist ein neues, explizites 180-Pixel-Symbol hinterlegt.
+  Ein bereits installiertes Symbol kann weiterhin von iOS zwischengespeichert
+  sein. Bei erneutem Hinzufügen zum Home-Bildschirm kann die neue Grafik
+  übernommen werden; vor einem Entfernen der alten Installation unbedingt
+  die persönlichen Daten sichern und die Maschinen-ZIPs aufheben.
+- Import-Datenbank, Exporter 0.6 und bisherige Funktionen bleiben kompatibel.
+- Geprüft mit synthetischen Testdaten: Startseite auch bei vorhandener
+  Wurzelzeichnung, geschlossenes Feld unter der Zeichnung, direkter Sprung
+  in tiefe Untergruppen, Zurück, 3D-Fallback, Kopieren und Import.
+  Die reale Darstellung auf iPhone/Android und Quanos-Daten ist noch zu testen.
