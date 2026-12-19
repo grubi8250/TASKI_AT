@@ -199,3 +199,36 @@ NEU IN VERSION 0.4.4
   Die normale Maschinenübersicht bleibt weiterhin eine Baugruppenliste.
 - Update: alle App-Dateien in derselben GitHub-Repository-Wurzel ersetzen.
   Verwaltung muss Version 0.4.4 anzeigen.
+
+NEU IN VERSION 0.4.5
+- Hinweise aus usedIn in Ersatzteilliste und ausgewähltem Ersatzteil.
+  Option/Optional wird als Optional dargestellt. Unmarkierte Positionen
+  derselben benannten Teilefamilie mit einer ausdrücklich optionalen
+  Variante werden als Standard angezeigt (gewünschte Zuordnungsregel).
+  Andere Originalhinweise bleiben unverändert. Kein neuer Import nötig.
+- 3D: Zwei Finger verschieben und zoomen; ein Finger dreht; Einpassen
+  setzt auch Verschiebung zurück. Am PC: Umschalt+Maus ziehen.
+- Bei eindeutiger einzelner Rastergrafik wird die höchstaufgelöste
+  vorhandene Bildvariante gewählt, ohne die Hotspot-Geometrie zu ändern.
+- Update wie bisher auf demselben Ursprung. Datenbank-Schlüssel und
+  Merkliste unverändert. Verwaltung muss Version 0.4.5 zeigen.
+
+NEU IN VERSION 0.4.6
+- Nur explizite Kataloghinweise anzeigen. Leere Felder bleiben leer;
+  keine automatische Standard-Zuordnung mehr. Kein neuer Import nötig.
+- Verwaltung muss Version 0.4.6 zeigen.
+
+NEU IN VERSION 0.4.7
+- Lamellen: eigene Übersicht mit mehreren Saugdüsen je importierter
+  Maschine, Artikeln aus dem Katalog und individuellen Hinweisen.
+  Bearbeiten freigeben, danach hinzufügen/ändern/löschen; Verlassen
+  der Übersicht sperrt Bearbeitung. Löschen nur nach Bestätigung.
+- Merkliste und beliebige benannte Bestelllisten getrennt. Detailansicht
+  besitzt eigene Buttons für beide Ziele; Listen-Plus öffnet Zielwahl.
+  Menge, Notizen, Kopieren/Verschieben, Archiv, PDF und Listenexport.
+- Beide neuen Datenbereiche werden lokal unabhängig von Katalogen
+  gespeichert; vorhandene Merkliste und Kataloge bleiben unverändert.
+  Separate JSON-Sicherungen im jeweiligen Bereich. Import fügt Einträge
+  hinzu (auch bereits vorhandene); vor Import bitte Sicherung anlegen.
+- Version 0.4.7 über dieselbe Repository-Wurzel aktualisieren.
+  Kein erneuter Maschinenimport, kein neues Chrome-Plugin.
