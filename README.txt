@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.10
+SPAREPARTS 2.0 — Offline-PWA v0.4.11
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -256,3 +256,9 @@ NEU IN VERSION 0.4.10
 - Manuelle Artikel mit optionalem Herkunftsmodell und Hinweis; bearbeitbar, exportierbar und in Merk-/Bestelllisten nutzbar.
 - Bestehende Saugdüsen-Gruppen und Speicherstruktur bleiben erhalten.
 - Update am gleichen Ursprung; kein neuer Maschinenimport und keine Plugin-Änderung erforderlich.
+
+
+NEU IN VERSION 0.4.11
+- Lamellenübersicht: Reihenfolge ändern ganz unten; Maschinen mit Pfeilen verschieben.
+- Jede Verschiebung wird sofort lokal gespeichert; Reihenfolge speichern beendet den Sortiermodus.
+- Export und Import behalten die Array-Reihenfolge bei; neue Maschinen werden angehängt.
