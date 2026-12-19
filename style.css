@@ -136,3 +136,5 @@ nav button{min-width:0;padding:8px 2px;font-size:clamp(10px,2.9vw,13.6px)}
 .selected-part+.selected-part{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
 .selected-part>.part-hint{margin-bottom:9px}
 #lamellaContent .panel>button:not(.group){margin:6px 6px 0 0}
+
+.quick-field{display:block;margin-bottom:8px}.quick-field>span{display:block;margin-bottom:4px}.quick-field select,.quick-field textarea{width:100%;font-size:16px}.quick-field textarea{min-height:75px;resize:vertical}

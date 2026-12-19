@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.4
+SPAREPARTS 2.0 — Offline-PWA v0.4.10
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -250,3 +250,9 @@ NEU IN VERSION 0.4.9
   danach, ausdrücklich optionale Artikel zuletzt. Innerhalb jeder Gruppe
   bleibt die Katalogreihenfolge erhalten. Die Ersatzteilliste bleibt unverändert.
 - Kein neuer Import, keine Plugin-Änderung. Verwaltung: Version 0.4.9.
+
+NEU IN VERSION 0.4.10
+- Lamellen und komplette Saugdüsen aus beliebigen installierten Katalogen auswählen; Baugruppenfilter und optionale Suche.
+- Manuelle Artikel mit optionalem Herkunftsmodell und Hinweis; bearbeitbar, exportierbar und in Merk-/Bestelllisten nutzbar.
+- Bestehende Saugdüsen-Gruppen und Speicherstruktur bleiben erhalten.
+- Update am gleichen Ursprung; kein neuer Maschinenimport und keine Plugin-Änderung erforderlich.
