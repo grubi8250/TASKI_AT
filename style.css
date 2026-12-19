@@ -133,3 +133,6 @@ input,select,textarea{font-size:16px}
 #lamellaContent>.buttons,#savedContent>div>.buttons{margin-bottom:10px}
 nav button{min-width:0;padding:8px 2px;font-size:clamp(10px,2.9vw,13.6px)}
 @media print{#lamellas{display:none!important}}
+.selected-part+.selected-part{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.selected-part>.part-hint{margin-bottom:9px}
+#lamellaContent .panel>button:not(.group){margin:6px 6px 0 0}

@@ -232,3 +232,21 @@ NEU IN VERSION 0.4.7
   hinzu (auch bereits vorhandene); vor Import bitte Sicherung anlegen.
 - Version 0.4.7 über dieselbe Repository-Wurzel aktualisieren.
   Kein erneuter Maschinenimport, kein neues Chrome-Plugin.
+
+NEU IN VERSION 0.4.8
+- 2D: Wenn mehrere Stücklistenzeilen im Export dieselbe Positions-ID
+  haben, zeigt Antippen der Zeichnungsposition alle zugehörigen Artikel
+  in Katalogreihenfolge, mit Menge, Originalhinweis und Einzelaktionen.
+  Auch bei 3D werden Zeilen mit derselben expliziten Modellverknüpfung
+  gemeinsam angezeigt. Tippen in der Ersatzteilliste bleibt Einzelauswahl.
+  Keine automatische Klassifizierung oder Zuordnung aufgrund des Namens.
+- Lamellen: Artikel können direkt unter der Maschine gespeichert werden,
+  auch ohne Saugdüse. Saugdüsen bleiben optional und bestehende Listen
+  unverändert. Sicherung/Import unterstützt alte und neue Einträge.
+- Version 0.4.8, gleiches Repository, kein neuer Maschinenimport nötig.
+
+NEU IN VERSION 0.4.9
+- Mehrfachauswahl: Artikel ohne Kataloghinweis zuerst, sonstige Hinweise
+  danach, ausdrücklich optionale Artikel zuletzt. Innerhalb jeder Gruppe
+  bleibt die Katalogreihenfolge erhalten. Die Ersatzteilliste bleibt unverändert.
+- Kein neuer Import, keine Plugin-Änderung. Verwaltung: Version 0.4.9.
