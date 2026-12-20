@@ -147,4 +147,3 @@ nav button{min-width:0;padding:8px 2px;font-size:clamp(10px,2.9vw,13.6px)}
 
 .machine-list{display:flex;flex-direction:column;gap:8px}.machine-list .group{width:100%;text-align:left}
 
-.quote-drop-zone{border:2px dashed var(--orange);border-radius:12px;padding:24px 12px;text-align:center;margin:12px 0;background:var(--panel)}.quote-drop-zone.drag-active{background:#55321d;border-style:solid}.quote-drop-zone p{margin:8px 0 0}

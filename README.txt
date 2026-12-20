@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.11
+SPAREPARTS 2.0 — Offline-PWA v0.4.18
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -270,3 +270,5 @@ NEU IN VERSION 0.4.11
 0.4.14: Maschinen- und Versionslisten ohne Titelbilder; Startseiten-Kategoriebilder unverändert. Experimenteller PDF-Zwischenablageimport (nur vom Browser freigegebene PDF-Dateien), normaler Dateiimport bleibt verfügbar. Keine DB-Migration.
 
 0.4.15: Lokale Zwischenablage-Diagnose für KV-PDFs; keine Änderung der Datenbank.
+
+0.4.18: Experimentellen PDF-Zwischenablageimport, Diagnose und Drag & Drop entfernt. Normaler PDF-Import und KV-Verwaltung bleiben erhalten.
