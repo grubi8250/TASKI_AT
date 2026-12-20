@@ -262,3 +262,5 @@ NEU IN VERSION 0.4.11
 - Lamellenübersicht: Reihenfolge ändern ganz unten; Maschinen mit Pfeilen verschieben.
 - Jede Verschiebung wird sofort lokal gespeichert; Reihenfolge speichern beendet den Sortiermodus.
 - Export und Import behalten die Array-Reihenfolge bei; neue Maschinen werden angehängt.
+
+0.4.12: KV-PDFs lokal in IndexedDB (separate KV-Sicherung), Android Share Target, App-Link teilen, Ordner-/Mehrfachimport mit Fortschritt und identischen Paketen überspringen. PDF-Druck über PDF-Viewer, Teilen mit Download-Fallback. Ordnerauswahl und Share Target geräteabhängig. Keine Outlook-Anbindung. PDF-Limit 100 MB je Datei. Keine praktischen Mobilgerätetests.
