@@ -266,3 +266,5 @@ NEU IN VERSION 0.4.11
 0.4.12: KV-PDFs lokal in IndexedDB (separate KV-Sicherung), Android Share Target, App-Link teilen, Ordner-/Mehrfachimport mit Fortschritt und identischen Paketen überspringen. PDF-Druck über PDF-Viewer, Teilen mit Download-Fallback. Ordnerauswahl und Share Target geräteabhängig. Keine Outlook-Anbindung. PDF-Limit 100 MB je Datei. Keine praktischen Mobilgerätetests.
 
 0.4.13: Katalogliste und Importbericht eingeklappt; einzelne DB-Abfragen statt getAll, inkrementeller Import, weniger Deflate-Kopien, Abbruch zwischen Paketen, Diagnose und Nutzdaten-Größen. Keine DB-Migration. Erneute Dateiauswahl zur Wiederaufnahme. iOS-Dateiauswahl bleibt systemabhängig.
+
+0.4.14: Maschinen- und Versionslisten ohne Titelbilder; Startseiten-Kategoriebilder unverändert. Experimenteller PDF-Zwischenablageimport (nur vom Browser freigegebene PDF-Dateien), normaler Dateiimport bleibt verfügbar. Keine DB-Migration.
