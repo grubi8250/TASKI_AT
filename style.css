@@ -196,3 +196,18 @@ body.catalog-compact>main{padding-top:calc(17px + env(safe-area-inset-top,0px))}
 @media (hover:none) and (pointer:coarse){
  .toolbar .viewer-zoom-button{display:none}
 }
+
+/* v0.4.22: use the phone assembly flow on larger touch-first screens.
+   Height guard preserves the existing layout on short phone landscape screens.
+   Only the assembly workspace changes; the other tabs keep their layout. */
+@media (min-width:731px) and (min-height:500px) and (hover:none) and (pointer:coarse){
+ .workspace{grid-template-columns:1fr}
+ .workspace .parts{max-height:none}
+ .workspace .view{height:clamp(260px,43vh,500px)}
+ .workspace .panel{padding:10px}
+ .workspace .subgroup-picker{padding:0}
+ .workspace>div:first-child>.panel:first-child{padding-left:12px;padding-right:12px}
+}
+@media (min-width:731px) and (min-height:500px) and (hover:none) and (pointer:coarse) and (orientation:landscape){
+ .workspace .view{height:clamp(210px,65vh,430px)}
+}

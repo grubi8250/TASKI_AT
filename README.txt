@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.21
+SPAREPARTS 2.0 — Offline-PWA v0.4.22
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -278,3 +278,5 @@ NEU IN VERSION 0.4.11
 0.4.20: Testweise 80% UI-Schrift und Schaltflächen statt 85%. Keine Größenänderungen bei Zeichnungen, Modellen und Bildern; Eingabefelder bleiben bei 16px und Sortierpfeile bei 44px Trefferfläche. Keine Datenbankänderung.
 
 0.4.21: Kopfzeile innerhalb des Katalogs ausgeblendet (Startseite und andere Register unverändert). System-Sicherheitsabstand oben bleibt. Zoom-Plus/Minus in 2D und 3D auf Touchgeräten ausgeblendet; Desktop-Tasten, Gesten, Einpassen, Alle anzeigen und übrige Funktionen bleiben. Keine Änderung der Viewergröße oder Datenbank.
+
+0.4.22: Baugruppen auf Tablet-Touchscreens im Hoch- und Querformat einspaltig wie auf dem Smartphone (Zeichnung, Bedienelemente, Unterbaugruppen, Ersatzteildetails und Ersatzteilliste untereinander). Automatische Anpassung über Fenstergröße und Touch-Eingabe; Smartphone- und Desktop-Layout ansonsten unverändert. Keine Änderung der lokalen Datenbank.
