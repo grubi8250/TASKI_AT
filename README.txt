@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.20
+SPAREPARTS 2.0 — Offline-PWA v0.4.21
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -276,3 +276,5 @@ NEU IN VERSION 0.4.11
 0.4.19: Pfadanzeige entfernt. Navigation auf allen Katalogebenen mit Zurück links und Home rechts (nicht sticky). Suchtreffer: Zurück zur Suche, Home zur Kategorieauswahl. Kein automatisches Scrollen der Seite bei Teileauswahl; Zeichnungsgröße unverändert. Keine Datenbankänderung.
 
 0.4.20: Testweise 80% UI-Schrift und Schaltflächen statt 85%. Keine Größenänderungen bei Zeichnungen, Modellen und Bildern; Eingabefelder bleiben bei 16px und Sortierpfeile bei 44px Trefferfläche. Keine Datenbankänderung.
+
+0.4.21: Kopfzeile innerhalb des Katalogs ausgeblendet (Startseite und andere Register unverändert). System-Sicherheitsabstand oben bleibt. Zoom-Plus/Minus in 2D und 3D auf Touchgeräten ausgeblendet; Desktop-Tasten, Gesten, Einpassen, Alle anzeigen und übrige Funktionen bleiben. Keine Änderung der Viewergröße oder Datenbank.

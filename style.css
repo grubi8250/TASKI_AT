@@ -187,3 +187,12 @@ nav button{padding:7.53px 2px;font-size:clamp(10px,2.73vw,12.8px)}
 /* Keep graphics' inherited typography and native input zoom protection. */
 .view{font-size:13.6px}
 input,select,textarea,.quick-field select,.quick-field textarea{font-size:16px}
+
+/* v0.4.21: free vertical space without changing the viewer geometry.
+   Retain the operating-system safe area when the app header is removed. */
+body.catalog-compact>header{display:none}
+body.catalog-compact>main{padding-top:calc(17px + env(safe-area-inset-top,0px))}
+@media(max-width:730px){body.catalog-compact>main{padding-top:calc(14px + env(safe-area-inset-top,0px))}}
+@media (hover:none) and (pointer:coarse){
+ .toolbar .viewer-zoom-button{display:none}
+}
