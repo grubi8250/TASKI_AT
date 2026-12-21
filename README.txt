@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.18
+SPAREPARTS 2.0 — Offline-PWA v0.4.19
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -272,3 +272,5 @@ NEU IN VERSION 0.4.11
 0.4.15: Lokale Zwischenablage-Diagnose für KV-PDFs; keine Änderung der Datenbank.
 
 0.4.18: Experimentellen PDF-Zwischenablageimport, Diagnose und Drag & Drop entfernt. Normaler PDF-Import und KV-Verwaltung bleiben erhalten.
+
+0.4.19: Pfadanzeige entfernt. Navigation auf allen Katalogebenen mit Zurück links und Home rechts (nicht sticky). Suchtreffer: Zurück zur Suche, Home zur Kategorieauswahl. Kein automatisches Scrollen der Seite bei Teileauswahl; Zeichnungsgröße unverändert. Keine Datenbankänderung.
