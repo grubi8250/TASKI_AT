@@ -1,4 +1,4 @@
-SPAREPARTS 2.0 — Offline-PWA v0.4.22
+SPAREPARTS 2.0 — Offline-PWA v0.4.23
 
 ENTHALTEN
 - Eigene dunkle Oberfläche mit den sechs Original-Kategorien.
@@ -280,3 +280,5 @@ NEU IN VERSION 0.4.11
 0.4.21: Kopfzeile innerhalb des Katalogs ausgeblendet (Startseite und andere Register unverändert). System-Sicherheitsabstand oben bleibt. Zoom-Plus/Minus in 2D und 3D auf Touchgeräten ausgeblendet; Desktop-Tasten, Gesten, Einpassen, Alle anzeigen und übrige Funktionen bleiben. Keine Änderung der Viewergröße oder Datenbank.
 
 0.4.22: Baugruppen auf Tablet-Touchscreens im Hoch- und Querformat einspaltig wie auf dem Smartphone (Zeichnung, Bedienelemente, Unterbaugruppen, Ersatzteildetails und Ersatzteilliste untereinander). Automatische Anpassung über Fenstergröße und Touch-Eingabe; Smartphone- und Desktop-Layout ansonsten unverändert. Keine Änderung der lokalen Datenbank.
+
+0.4.23: Maschinenimport nur noch über Verwaltung. Unter Installierte Kataloge können alle importierten Maschinenpakete mit Sicherheitsabfrage auf einmal gelöscht werden; Merklisten, PDFs, Lamellen, Bestelllisten und Artikelnummernänderungen bleiben erhalten. Testmaschine (falls aktiviert) separat entfernbar. Keine Änderung der Datenbankstruktur.
